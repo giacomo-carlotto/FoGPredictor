@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BatteryFull, Bluetooth, ChevronsRight, House, ChartColumn, Mic, AudioLines, TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { type DemoScreen } from '@/lib/demo';
+import { usePredictions } from '@/lib/predictions';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -38,8 +39,9 @@ function Home() {
  const [bat,setBat] = useState([85,92]);
  useEffect(() => { const a=setInterval(()=>setWalk(w=>w+1),6000); const b=setInterval(()=>setBat(x=>x.map(v=>Math.max(20,v-1))),15000); return () => { clearInterval(a); clearInterval(b); }; }, []);
  const shown = useCount(45, 1000);
+ const { episodes } = usePredictions();
  const names = ['Smart Earbuds','Smart Ankle Brace'];
- return <div className="screen-body"><h1 className="rise">Hi Giancarlo</h1><p className="home-subtitle rise d1"><span className="live-dot" />Everything under control</p><section className="devices-block rise d2"><h2 className="ref-label">DEVICES</h2><div className="ref-device-list">{names.map((n,i) => <div className="ref-device" key={n}><div>{n}<br />{bat[i]}%</div><div className="device-readout"><BatteryFull /><Bluetooth className="bt-pulse" /></div></div>)}</div></section><h2 className="ref-label ref-today-label rise d3">TODAY</h2><section className="ref-today rise d3"><div className="ref-counters"><div><strong>0</strong><span>FoG Events</span></div><div><strong>0</strong><span>Falls</span></div></div><div className="ref-walking"><strong key={walk} className="tick">{walk===45 ? shown : walk}</strong><b>min</b><p>Walking · live</p></div></section></div>;
+ return <div className="screen-body"><h1 className="rise">Hi Giancarlo</h1><p className="home-subtitle rise d1"><span className="live-dot" />Everything under control</p><section className="devices-block rise d2"><h2 className="ref-label">DEVICES</h2><div className="ref-device-list">{names.map((n,i) => <div className="ref-device" key={n}><div>{n}<br />{bat[i]}%</div><div className="device-readout"><BatteryFull /><Bluetooth className="bt-pulse" /></div></div>)}</div></section><h2 className="ref-label ref-today-label rise d3">TODAY</h2><section className="ref-today rise d3"><div className="ref-counters"><div><strong>{episodes.length}</strong><span>FoG Events</span></div><div><strong>0</strong><span>Falls</span></div></div><div className="ref-walking"><strong key={walk} className="tick">{walk===45 ? shown : walk}</strong><b>min</b><p>Walking · live</p></div></section></div>;
 }
 function Stats() {
  const avg = useCount(15, 900); const on = useCount(92, 1100);
